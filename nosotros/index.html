@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Una carta viva de aniversario para Camila: nuestro tiempo juntos, razones por las que te amo, recuerdos y un álbum por descubrir.">
+  <meta name="theme-color" content="#faf6f0">
+  <title>Para ti, Cami · Nuestra historia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Controles flotantes de ambiente (visibles al abrir la portada) -->
+  <nav id="floating-controls" class="floating-controls" aria-label="Controles de ambiente" hidden>
+    <button id="music-btn" class="control-pill" type="button" aria-pressed="false" aria-label="Reproducir o pausar música: Desde Que Te Tengo">
+      <span class="control-dot" aria-hidden="true"></span>
+      <span class="control-label" id="music-label">Música</span>
+    </button>
+    <button id="motion-btn" class="control-pill" type="button" aria-pressed="false" aria-label="Pausar o reanudar animaciones">
+      <span class="control-icon" id="motion-icon" aria-hidden="true">⏸</span>
+      <span class="control-label" id="motion-label">Pausar</span>
+    </button>
+  </nav>
+
+  <!-- Audio de fondo: Carín León - Desde Que Te Tengo -->
+  <audio id="bg-music" src="assets/desde-que-te-tengo.mp3" preload="metadata" loop playsinline></audio>
+
+  <!-- Portada breve de bienvenida -->
+  <section id="opening-cover" class="opening-cover" aria-labelledby="cover-title">
+    <div class="cover-card">
+      <div class="wax-seal" aria-hidden="true">
+        <span>S &amp; C</span>
+      </div>
+      <p class="eyebrow">28 · XI · 2026</p>
+      <h1 id="cover-title" class="cover-title">Para ti, Cami</h1>
+      <p class="cover-subtitle">
+        Guardé en este rincón lo que siento por ti, algunos de nuestros momentos favoritos y una pequeña promesa para lo que viene.
+      </p>
+      <button id="open-story-btn" class="btn-primary" type="button">
+        <span>Abrir nuestra historia</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Contenido principal editorial -->
+  <main id="main-content" class="editorial-main" hidden>
+    <!-- Bloque 1: Hero Editorial + Contador en Vivo -->
+    <section id="hero" class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Sebas &amp; Cami · Desde el 28 de noviembre de 2026</p>
+          <h1 id="hero-heading" class="hero-title" tabindex="-1">
+            Cada día contigo se siente como hogar
+          </h1>
+          <p class="hero-lead">
+            Un mes, unas cuantas risas eternas y la certeza de que todo empezó en el lugar correcto aquella noche en Cecilia. Esta página es para recordar por qué te elijo, cada día 28 y todos los días en medio.
+          </p>
+          <div class="hero-quick-links">
+            <a href="#time-capsule" class="text-link">Abrir la cápsula del tiempo</a>
+            <span class="separator" aria-hidden="true">·</span>
+            <a href="#upcoming-album" class="text-link">Ver el álbum</a>
+          </div>
+        </div>
+
+        <figure class="hero-frame">
+          <div class="hero-image-wrap">
+            <img
+              src="assets/photos/09-monserrate-beso-hero.jpg"
+              alt="Camila y Sebas dándose un beso en el mirador de Monserrate frente a las luces de Bogotá"
+              width="2000"
+              height="1500"
+              fetchpriority="high"
+              decoding="async">
+          </div>
+          <figcaption class="hero-caption">Bogotá iluminada, tú y yo — nuestro instante favorito.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Contador en vivo -->
+      <div class="container">
+        <section id="live-counter" class="counter-card reveal-item" aria-labelledby="counter-heading">
+          <div class="counter-header">
+            <div class="counter-badges">
+              <span id="milestone-badge" class="milestone-badge">Contando cada día juntos</span>
+              <span id="day28-pill" class="day28-pill" hidden>Hoy celebramos día 28</span>
+            </div>
+            <h2 id="counter-heading" class="counter-title">Nuestro tiempo juntos</h2>
+            <p class="counter-origin">Desde el 28 de noviembre de 2026 a las 7:00 p. m. (hora Bogotá)</p>
+          </div>
+
+          <div class="counter-grid" role="timer" aria-live="off" aria-label="Tiempo transcurrido desde el 28 de noviembre de 2026">
+            <div class="counter-unit">
+              <span id="cnt-months" class="counter-value">--</span>
+              <span class="counter-label">Meses</span>
+            </div>
+            <div class="counter-unit">
+              <span id="cnt-days" class="counter-value">--</span>
+              <span class="counter-label">Días</span>
+            </div>
+            <div class="counter-unit">
+              <span id="cnt-hours" class="counter-value">--</span>
+              <span class="counter-label">Horas</span>
+            </div>
+            <div class="counter-unit">
+              <span id="cnt-minutes" class="counter-value">--</span>
+              <span class="counter-label">Minutos</span>
+            </div>
+            <div class="counter-unit">
+              <span id="cnt-seconds" class="counter-value">--</span>
+              <span class="counter-label">Segundos</span>
+            </div>
+          </div>
+
+          <p id="counter-summary" class="counter-summary">Calculando cada instante desde nuestra noche en Cecilia en la 93…</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- Bloque 2: Cápsula del Tiempo -->
+    <section id="time-capsule" class="section-band section-paper" aria-labelledby="capsule-heading">
+      <div class="container narrow-container">
+        <header class="section-header reveal-item">
+          <p class="eyebrow">Edición íntima</p>
+          <h2 id="capsule-heading" class="section-title">Cápsula del tiempo</h2>
+          <p class="section-subtitle">
+            Cada clic revela al azar una razón por la que te amo o un pequeño recuerdo que guardo contigo.
+          </p>
+        </header>
+
+        <article id="capsule-card" class="capsule-card reveal-item">
+          <div class="capsule-inner">
+            <div class="capsule-meta">
+              <span id="capsule-tag" class="capsule-tag">Por qué te amo</span>
+              <span id="capsule-progress" class="capsule-progress">01 / 15</span>
+            </div>
+
+            <div class="capsule-body" id="capsule-body">
+              <blockquote id="capsule-text" class="capsule-quote" aria-live="polite">
+                Amo tu carisma: esa forma tan natural que tienes de iluminar cualquier lugar apenas llegas.
+              </blockquote>
+              <p id="capsule-sub" class="capsule-note">Toca el botón para descubrir otro detalle o recuerdo nuestro.</p>
+            </div>
+
+            <div class="capsule-actions">
+              <button id="capsule-next-btn" class="btn-primary" type="button">
+                <span>Revelar otra razón</span>
+                <span aria-hidden="true">✦</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bloque 3: Línea de tiempo de recuerdos -->
+    <section id="memories" class="section-band section-deep" aria-labelledby="memories-heading">
+      <div class="container narrow-container">
+        <header class="section-header reveal-item">
+          <p class="eyebrow">Cómo llegamos aquí</p>
+          <h2 id="memories-heading" class="section-title">Nuestros recuerdos</h2>
+          <p class="section-subtitle">
+            Siete instantes que cambiaron mi rutina por algo mucho más bonito.
+          </p>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal-item">
+            <span class="timeline-number" aria-hidden="true">01</span>
+            <div class="timeline-content">
+              <p class="timeline-tag">El comienzo</p>
+              <h3 class="timeline-title">La primera vez que hicimos match</h3>
+              <p class="timeline-text">
+                Sin imaginar todo lo que vendría después, un solo instante bastó para cruzar nuestros caminos y empezar a escribir algo distinto a todo.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal-item">
+            <span class="timeline-number" aria-hidden="true">02</span>
+            <div class="timeline-content">
+              <p class="timeline-tag">Nuestra primera cita</p>
+              <h3 class="timeline-title">Helado, horas de charla y hamburguesas</h3>
+              <p class="timeline-text">
+                Fuimos por un helado y terminamos hablando durante un par de horas de todo tipo de cosas. Lo mejor: cerrar aquel encuentro de forma completamente inconsciente con tu comida favorita, las hamburguesas.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal-item">
+            <span class="timeline-number" aria-hidden="true">03</span>
+            <div class="timeline-content">
+              <p class="timeline-tag">Un gesto pequeño</p>
+              <h3 class="timeline-title">Cuando decidí tomarte la mano por primera vez</h3>
+              <p class="timeline-text">
+                Un instante sencillo, silencioso y perfecto. Desde que tus dedos se entrelazaron con los míos sentí una calma difícil de explicar.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal-item">
+            <span class="timeline-number" aria-hidden="true">04</span>
+            <div class="timeline-content">
+              <p class="timeline-tag">Tiempo detenido</p>
+              <h3 class="timeline-title">Nuestro primer beso</h3>
+              <p class="timeline-text">
+                Ese segundo exacto en que el ruido de alrededor desapareció y confirmé que contigo todo se sentía real, cálido y sincero.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal-item">
+            <span class="timeline-number" aria-hidden="true">05</span>
+            <div class="timeline-content">
+              <p class="timeline-tag">Un plan inolvidable</p>
+              <h3 class="timeline-title">Nuestro picnic al atardecer</h3>
+              <p class="timeline-text">
+                Una tarde tranquila sobre el pasto, viendo caer el sol mientras guardábamos otro recuerdo sencillo, ligero y muy nuestro.
+              </p>
+              <figure class="timeline-photo">
+                <img
+                  src="assets/photos/01-parque-atardecer.jpg"
+                  alt="Nosotros en la pantalla del teléfono durante nuestro picnic al atardecer en el parque"
+                  width="960"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async">
+                <figcaption>Nuestro picnic al atardecer en el parque.</figcaption>
+              </figure>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal-item">
+            <span class="timeline-number" aria-hidden="true">06</span>
+            <div class="timeline-content">
+              <p class="timeline-tag">28 de noviembre · 7:00 p. m.</p>
+              <h3 class="timeline-title">Cecilia en la 93</h3>
+              <p class="timeline-text">
+                La noche en que te pedí que fueras mi novia. Entre luces, brindis y tu sonrisa frente a mí, empezó oficialmente nuestro calendario de cada día 28.
+              </p>
+              <figure class="timeline-photo">
+                <img
+                  src="assets/photos/02-cena-especial.jpg"
+                  alt="Camila y Sebas sonriendo durante una cena especial"
+                  width="1500"
+                  height="2000"
+                  loading="lazy"
+                  decoding="async">
+                <figcaption>La sonrisa que volvió inolvidable aquella noche.</figcaption>
+              </figure>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal-item">
+            <span class="timeline-number" aria-hidden="true">07</span>
+            <div class="timeline-content">
+              <p class="timeline-tag">Bajo las luces de Bogotá</p>
+              <h3 class="timeline-title">Nuestra noche en Monserrate</h3>
+              <p class="timeline-text">
+                Subimos entre el frío y el alumbrado para mirar toda la ciudad desde arriba. Entre risas, abrazos y besos con Bogotá iluminada de fondo, se volvió uno de mis recuerdos favoritos.
+              </p>
+              <figure class="timeline-photo">
+                <img
+                  src="assets/photos/11-monserrate-mirador.jpg"
+                  alt="Camila y Sebas abrazados frente al mirador iluminado de Monserrate"
+                  width="1500"
+                  height="2000"
+                  loading="lazy"
+                  decoding="async">
+                <figcaption>Bogotá entera iluminada a nuestras espaldas.</figcaption>
+              </figure>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Bloque 4: Galería Fotográfica con Lightbox Nativo -->
+    <section id="gallery" class="section-band section-paper" aria-labelledby="gallery-heading">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <p class="eyebrow">Archivo visual · 15 fotografías</p>
+          <h2 id="gallery-heading" class="section-title">Instantes nuestros</h2>
+          <p class="section-subtitle">
+            Toca cualquier fotografía para verla en grande y recorrer nuestra colección.
+          </p>
+        </header>
+
+        <div id="gallery-grid" class="gallery-grid">
+          <button class="gallery-card reveal-item" type="button" data-index="0" aria-label="Abrir foto 01: Picnic al atardecer">
+            <span class="gallery-media">
+              <img src="assets/photos/01-parque-atardecer.jpg" alt="Nosotros en la pantalla del teléfono durante nuestro picnic al atardecer en el parque" width="960" height="1280" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">01</span><span class="gallery-cap">Picnic al atardecer</span></span>
+          </button>
+
+          <button class="gallery-card reveal-item" type="button" data-index="1" aria-label="Abrir foto 02: Una noche especial">
+            <span class="gallery-media">
+              <img src="assets/photos/02-cena-especial.jpg" alt="Camila y Sebas sonriendo en un restaurante por la noche" width="1500" height="2000" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">02</span><span class="gallery-cap">Una noche especial</span></span>
+          </button>
+
+          <button class="gallery-card reveal-item" type="button" data-index="2" aria-label="Abrir foto 03: Luces de Bogotá">
+            <span class="gallery-media">
+              <img src="assets/photos/03-monserrate-noche-1.jpg" alt="Camila y Sebas en el mirador nocturno con la ciudad iluminada de fondo" width="1500" height="2000" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">03</span><span class="gallery-cap">Luces de Bogotá</span></span>
+          </button>
+
+          <button class="gallery-card reveal-item" type="button" data-index="3" aria-label="Abrir foto 04: Mirador juntos">
+            <span class="gallery-media">
+              <img src="assets/photos/04-monserrate-noche-2.jpg" alt="Camila y Sebas posando juntos con chaquetas negras en Monserrate" width="1500" height="2000" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">04</span><span class="gallery-cap">Mirador juntos</span></span>
+          </button>
+
+          <button class="gallery-card reveal-item" type="button" data-index="4" aria-label="Abrir foto 05: Ternura en las alturas">
+            <span class="gallery-media">
+              <img src="assets/photos/05-monserrate-beso-mejilla-ella.jpg" alt="Camila dándole un beso en la mejilla a Sebas con Bogotá de fondo" width="1500" height="2000" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">05</span><span class="gallery-cap">Ternura en las alturas</span></span>
+          </button>
+
+          <button class="gallery-card reveal-item" type="button" data-index="5" aria-label="Abrir foto 06: Paz y sonrisas">
+            <span class="gallery-media">
+              <img src="assets/photos/06-monserrate-sonrisas.jpg" alt="Camila y Sebas sonriendo frente a la vista nocturna de Bogotá" width="1500" height="2000" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">06</span><span class="gallery-cap">Paz y sonrisas</span></span>
+          </button>
+
+          <button class="gallery-card reveal-item" type="button" data-index="6" aria-label="Abrir foto 07: Un beso en la mejilla">
+            <span class="gallery-media">
+              <img src="assets/photos/07-monserrate-beso-mejilla-el.jpg" alt="Sebas dándole un beso en la mejilla a Camila mientras ella sonríe con los ojos cerrados" width="1500" height="2000" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">07</span><span class="gallery-cap">Un beso en la mejilla</span></span>
+          </button>
+
+          <button class="gallery-card reveal-item" type="button" data-index="7" aria-label="Abrir foto 08: Bajo el alumbrado">
+            <span class="gallery-media">
+              <img src="assets/photos/08-monserrate-alumbrado.jpg" alt="Camila y Sebas frente a la iglesia iluminada de Monserrate" width="1500" height="2000" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">08</span><span class="gallery-cap">Bajo el alumbrado</span></span>
+          </button>
+
+          <button class="gallery-card is-landscape reveal-item" type="button" data-index="8" aria-label="Abrir foto 09: Beso sobre Bogotá">
+            <span class="gallery-media">
+              <img src="assets/photos/09-monserrate-beso-hero.jpg" alt="Camila y Sebas besándose frente a las luces de Bogotá desde Monserrate" width="2000" height="1500" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">09</span><span class="gallery-cap">Beso sobre Bogotá</span></span>
+          </button>
+
+          <button class="gallery-card reveal-item" type="button" data-index="9" aria-label="Abrir foto 10: Escaleras de Monserrate">
+            <span class="gallery-media">
+              <img src="assets/photos/10-monserrate-escaleras.jpg" alt="Camila y Sebas de cuerpo entero en las escaleras iluminadas de Monserrate" width="1500" height="2000" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">10</span><span class="gallery-cap">Escaleras de Monserrate</span></span>
+          </button>
+
+          <button class="gallery-card reveal-item" type="button" data-index="10" aria-label="Abrir foto 11: La ciudad a nuestros pies">
+            <span class="gallery-media">
+              <img src="assets/photos/11-monserrate-mirador.jpg" alt="Camila y Sebas abrazados frente al mirador iluminado de la ciudad" width="1500" height="2000" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">11</span><span class="gallery-cap">La ciudad a nuestros pies</span></span>
+          </button>
+
+          <button class="gallery-card reveal-item" type="button" data-index="11" aria-label="Abrir foto 12: Risas en casa">
+            <span class="gallery-media">
+              <img src="assets/photos/12-casa-beso-juego.jpg" alt="Sebas dándole un beso divertido en la mejilla a Camila" width="1500" height="2000" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">12</span><span class="gallery-cap">Risas en casa</span></span>
+          </button>
+
+          <button class="gallery-card reveal-item" type="button" data-index="12" aria-label="Abrir foto 13: Complicidad diaria">
+            <span class="gallery-media">
+              <img src="assets/photos/13-casa-complicidad.jpg" alt="Camila y Sebas abrazados sonriendo en una tarde tranquila" width="1500" height="2000" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">13</span><span class="gallery-cap">Complicidad diaria</span></span>
+          </button>
+
+          <button class="gallery-card is-landscape reveal-item" type="button" data-index="13" aria-label="Abrir foto 14: Nuestra mejor cara">
+            <span class="gallery-media">
+              <img src="assets/photos/14-tarde-divertida.jpg" alt="Camila y Sebas haciendo muecas divertidas al aire libre" width="2000" height="1500" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">14</span><span class="gallery-cap">Nuestra mejor cara</span></span>
+          </button>
+
+          <button class="gallery-card is-landscape reveal-item" type="button" data-index="14" aria-label="Abrir foto 15: Felicidad sin filtro">
+            <span class="gallery-media">
+              <img src="assets/photos/15-monserrate-risas.jpg" alt="Camila y Sebas riendo en el sendero iluminado de Monserrate" width="2000" height="1500" loading="lazy" decoding="async">
+            </span>
+            <span class="gallery-meta"><span class="gallery-num">15</span><span class="gallery-cap">Felicidad sin filtro</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque 5: Próximamente – El Álbum -->
+    <section id="upcoming-album" class="section-band section-album" aria-labelledby="album-heading">
+      <div class="container">
+        <div class="album-shell reveal-item">
+          <div class="album-header">
+            <div class="album-emblem" aria-hidden="true">
+              <span class="album-emblem-ring"></span>
+              <span class="album-emblem-center">12</span>
+            </div>
+            <p class="eyebrow album-eyebrow">Próximamente</p>
+            <h2 id="album-heading" class="section-title">El Álbum</h2>
+            <p class="section-subtitle album-subtitle">
+              Doce espacios todavía cerrados para lo que viene en nuestro primer año. Mes a mes iremos revelando solo el nombre de cada uno; el álbum completo se descubrirá al cumplir los 12 meses.
+            </p>
+          </div>
+
+          <ol id="album-tracklist" class="album-tracklist" aria-label="Lista de 12 espacios bloqueados del álbum"></ol>
+
+          <p id="album-feedback" class="album-feedback" aria-live="polite">
+            Doce espacios en reserva, esperando su momento en cada día 28.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="editorial-footer">
+      <div class="container footer-inner">
+        <p class="footer-signature">Sebas &amp; Cami</p>
+        <p class="footer-date">28 · XI · 2026</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox nativo (<dialog>) para la galería -->
+  <dialog id="photo-lightbox" class="photo-lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-frame">
+      <div class="lightbox-topbar">
+        <span id="lightbox-counter" class="lightbox-counter">01 / 15</span>
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Cerrar fotografía" autofocus>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" decoding="async" fetchpriority="low">
+      </div>
+
+      <div class="lightbox-footer">
+        <h1 id="lightbox-caption" class="lightbox-caption"></h1>
+        <div class="lightbox-nav">
+          <button id="lightbox-prev" class="lightbox-nav-btn" type="button" aria-label="Fotografía anterior">
+            <span aria-hidden="true">←</span>
+            <span>Anterior</span>
+          </button>
+          <button id="lightbox-next" class="lightbox-nav-btn" type="button" aria-label="Siguiente fotografía">
+            <span>Siguiente</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
