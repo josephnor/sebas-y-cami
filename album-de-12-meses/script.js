@@ -249,7 +249,6 @@ if (musicBtn && bgMusic) {
 if (motionBtn && motionIcon && motionLabel) {
   motionBtn.addEventListener('click', () => {
     const paused = document.body.classList.toggle('motion-paused');
-    motionBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
     motionIcon.textContent = paused ? '▶' : '⏸';
     motionLabel.textContent = paused ? 'Reanudar' : 'Pausar';
   });
@@ -271,6 +270,7 @@ if (openStoryBtn && openingCover && mainContent) {
 
       requestAnimationFrame(() => {
         mainContent.classList.remove('is-entering');
+        mainContent.classList.add('is-revealed');
         if (heroHeading) heroHeading.focus({ preventScroll: true });
       });
 
@@ -655,14 +655,30 @@ function renderAlbumTracks() {
 renderAlbumTracks();
 
 // ============================================================================
-// FALLBACK LIGERO PARA REVELADO AL HACER SCROLL
+// FALLBACK LIGERO PARA REVELADO Y PROGRESO AL HACER SCROLL
 // ============================================================================
 
-if (
-  !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
-  matchMedia('(prefers-reduced-motion: no-preference)').matches
-) {
-  const revealTargets = document.querySelectorAll('.reveal-item');
+const prefersNoReducedMotion = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+const supportsViewTimeline = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+const supportsScrollTimeline = CSS.supports('animation-timeline: scroll()');
+
+if (!supportsViewTimeline && prefersNoReducedMotion) {
+  document.querySelectorAll('.gallery-card').forEach((card, idx) => {
+    const col = window.innerWidth >= 760 ? idx % 3 : idx % 2;
+    card.style.setProperty('--reveal-delay', `${col * 75}ms`);
+  });
+
+  document.querySelectorAll('.track-btn').forEach((btn, idx) => {
+    btn.style.setProperty('--reveal-delay', `${(idx % 2) * 70}ms`);
+  });
+
+  document.querySelectorAll('.counter-unit').forEach((unit, idx) => {
+    unit.style.setProperty('--reveal-delay', `${idx * 55}ms`);
+  });
+
+  const revealTargets = document.querySelectorAll(
+    '.reveal-item, .section-rule, .counter-unit, .album-emblem, .track-btn, .timeline-photo img'
+  );
   revealTargets.forEach((el) => el.classList.add('reveal-fallback-pending'));
 
   const observer = new IntersectionObserver(
@@ -674,8 +690,47 @@ if (
         }
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
   );
 
   revealTargets.forEach((el) => observer.observe(el));
+}
+
+if (!supportsScrollTimeline && prefersNoReducedMotion) {
+  const scrollProgressEl = document.getElementById('scroll-progress');
+  const timelineEl = document.querySelector('.timeline');
+  let ticking = false;
+
+  function updateScrollBars() {
+    ticking = false;
+    if (document.body.classList.contains('motion-paused')) return;
+
+    if (scrollProgressEl) {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      scrollProgressEl.style.setProperty('--scroll-progress', ratio.toFixed(4));
+    }
+
+    if (timelineEl) {
+      const rect = timelineEl.getBoundingClientRect();
+      const start = window.innerHeight * 0.85;
+      const end = window.innerHeight * 0.35;
+      const total = Math.max(1, rect.height + (start - end));
+      const progress = Math.min(1, Math.max(0, (start - rect.top) / total));
+      timelineEl.style.setProperty('--timeline-progress', progress.toFixed(4));
+    }
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScrollBars);
+      }
+    },
+    { passive: true }
+  );
+
+  updateScrollBars();
 }
