@@ -1,5 +1,5 @@
 // ============================================================================
-// CONFIGURACIÓN EDITABLE — Cami & Sebas (/nosotros/)
+// CONFIGURACIÓN EDITABLE — Cami & Sebas (/album-de-12-meses/)
 // ============================================================================
 
 const RELATIONSHIP_START = {
